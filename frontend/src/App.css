@@ -1060,3 +1060,301 @@
 .hero-buttons .primary-btn:hover .explore-arrow {
   transform: translate(4px, -4px);
 }
+/* PROFILE PHOTO DESIGN */
+
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.profile-container {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  animation: profileFloat 5s ease-in-out infinite;
+}
+
+/* Rotating gradient border */
+
+.profile-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    #38bdf8,
+    #8b5cf6,
+    #ec4899,
+    #38bdf8
+  );
+
+  animation: rotateRing 6s linear infinite;
+}
+
+/* Background glow */
+
+.profile-glow {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: #38bdf8;
+  filter: blur(45px);
+  opacity: 0.18;
+}
+
+/* Profile image */
+
+.profile-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 7px solid #080b14;
+  background: #0d1220;
+  transition: transform 0.4s ease;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.profile-image:hover {
+  transform: scale(1.04);
+}
+
+/* Floating technology badges */
+
+.floating-tag {
+  position: absolute;
+  z-index: 5;
+  padding: 13px 20px;
+  background: #0d1220;
+  border: 1px solid #38bdf860;
+  border-radius: 10px;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 5px 25px #00000060;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.floating-tag:hover {
+  background: linear-gradient(
+    135deg,
+    #0284c7,
+    #7c3aed
+  );
+
+  transform: translateY(-8px) scale(1.12);
+  box-shadow: 0 0 25px #38bdf870;
+}
+
+.java-tag {
+  top: 25px;
+  left: -35px;
+}
+
+.react-tag {
+  top: 65px;
+  right: -40px;
+}
+
+.spring-tag {
+  bottom: 35px;
+  left: -50px;
+}
+
+.mysql-tag {
+  bottom: 15px;
+  right: -25px;
+}
+
+/* Animations */
+
+@keyframes rotateRing {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes profileFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+  .profile-container {
+    width: 240px;
+    height: 240px;
+    margin: 35px auto;
+  }
+
+  .floating-tag {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .java-tag {
+    left: -20px;
+  }
+
+  .react-tag {
+    right: -20px;
+  }
+
+  .spring-tag {
+    left: -25px;
+  }
+
+  .mysql-tag {
+    right: -15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-container,
+  .profile-ring {
+    animation: none;
+  }
+
+  .floating-tag,
+  .profile-image {
+    transition: none;
+  }
+}
+/* PROJECT SCREENSHOT FIX */
+
+.project-preview {
+  height: 300px;
+}
+
+.project-screenshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.syncboard-preview {
+  background: #080b14;
+}
+
+.project-preview:hover .project-screenshot {
+  transform: scale(1.04);
+}
+
+@media (max-width: 600px) {
+  .project-preview {
+    height: 200px;
+  }
+}
+/* PROJECT PREVIEW OVERLAY FIX */
+
+.project-preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-screenshot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(8, 11, 20, 0.75);
+  backdrop-filter: blur(3px);
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.project-preview:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-preview:hover .project-screenshot {
+  transform: scale(1.05);
+}
+
+.project-overlay h2 {
+  color: #ffffff;
+  font-size: 38px;
+}
+
+.project-overlay p {
+  color: #38bdf8;
+  font-size: 14px;
+}
+.form-status {
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 10px;
+  animation: statusFade 0.4s ease;
+}
+
+.form-status.success {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.form-status.error {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+@keyframes statusFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

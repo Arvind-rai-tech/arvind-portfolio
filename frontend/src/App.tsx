@@ -1,7 +1,61 @@
 import { TypeAnimation } from 'react-type-animation'
+import profilePhoto from './assets/profilee.jpg'
+import syncboard from './assets/syncboard.png'
+import { useState } from 'react'
+import type { FormEvent } from 'react'
 import './App.css'
 
 function App() {
+  const [sending, setSending] = useState(false)
+const [formStatus, setFormStatus] = useState('')
+const [formSuccess, setFormSuccess] = useState(false)
+
+const handleContactSubmit = async (
+  event: FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault()
+
+  const form = event.currentTarget
+  const formData = new FormData(form)
+
+  const contactData = {
+    name: formData.get('name'),
+    email: formData.get('email'),
+    subject: formData.get('subject'),
+    message: formData.get('message')
+  }
+
+  setSending(true)
+  setFormStatus('')
+  setFormSuccess(false)
+
+  try {
+    const response = await fetch(
+      'http://localhost:8080/api/contact',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(contactData)
+      }
+    )
+
+    if (!response.ok) {
+      throw new Error('Failed to send message')
+    }
+
+    setFormSuccess(true)
+    setFormStatus('Message sent successfully!')
+    form.reset()
+
+  } catch {
+    setFormSuccess(false)
+    setFormStatus('Unable to send message. Please try again.')
+  } finally {
+    setSending(false)
+  }
+}
   return (
     <div className="portfolio">
       <nav className="navbar">
@@ -110,32 +164,38 @@ function App() {
               <span>MySQL</span>
             </div>
           </div>
+           <div className="hero-visual">
 
-          <div className="hero-visual">
-            <div className="code-window">
-              <div className="window-header">
-                <i></i><i></i><i></i>
-                <span>Developer.java</span>
-              </div>
+  <div className="profile-container">
 
-              <pre>{`public class Developer {
+    <div className="profile-ring"></div>
+    <div className="profile-glow"></div>
 
-    String name = "Arvind Rai";
-    String role = "Full Stack Developer";
+    <div className="profile-image">
+      <img src={profilePhoto} alt="Arvind Rai" />
+    </div>
 
-    String[] skills = {
-        "Java", "React",
-        "Spring Boot", "MySQL"
-    };
+    <div className="floating-tag java-tag">
+      Java
+    </div>
 
-    boolean openToWork = true;
+    <div className="floating-tag react-tag">
+      React.js
+    </div>
 
-}`}</pre>
-            </div>
-          </div>
-        </section>
+    <div className="floating-tag spring-tag">
+      Spring Boot
+    </div>
 
+    <div className="floating-tag mysql-tag">
+      MySQL
+    </div>
+
+  </div>
+
+</div>
         {/* ABOUT SECTION */}
+  </section>
 <section className="section" id="about">
   <p className="section-label">01 / ABOUT ME</p>
   <h2 className="section-title">Who I Am<span>.</span></h2>
@@ -306,10 +366,17 @@ function App() {
     <article className="project-card">
 
       <div className="project-preview syncboard-preview">
-        <span className="project-number">01</span>
-        <h2>SyncBoard</h2>
-        <p>Real-Time Collaboration</p>
-      </div>
+  <img
+    src={syncboard}
+    alt="SyncBoard Dashboard"
+    className="project-screenshot"
+    loading="lazy"
+  />
+  <div className="project-overlay">
+    <h2>SyncBoard</h2>
+    <p>Real-Time Collaboration</p>
+  </div>
+</div>
 
       <div className="project-content">
 
@@ -565,60 +632,71 @@ function App() {
       </div>
     </div>
 
+    
+
     <form
-      className="contact-form"
-      onSubmit={(event) => {
-        event.preventDefault()
-      }}
+  className="contact-form"
+  onSubmit={handleContactSubmit}
+>
+  <label htmlFor="name">Your Name</label>
+  <input
+    id="name"
+    name="name"
+    type="text"
+    placeholder="Enter your name"
+    maxLength={100}
+    required
+  />
+
+  <label htmlFor="email">Email Address</label>
+  <input
+    id="email"
+    name="email"
+    type="email"
+    placeholder="Enter your email"
+    maxLength={254}
+    required
+  />
+
+  <label htmlFor="subject">Subject</label>
+  <input
+    id="subject"
+    name="subject"
+    type="text"
+    placeholder="Enter subject"
+    maxLength={200}
+    required
+  />
+
+  <label htmlFor="message">Message</label>
+  <textarea
+    id="message"
+    name="message"
+    rows={5}
+    placeholder="Write your message..."
+    maxLength={5000}
+    required
+  />
+
+  <button
+    type="submit"
+    className="primary-btn send-btn"
+    disabled={sending}
+  >
+    {sending ? 'Sending Message...' : 'Send Message ↗'}
+  </button>
+
+  {formStatus && (
+    <p
+      role="status"
+      className={`form-status ${
+        formSuccess ? 'success' : 'error'
+      }`}
     >
-      <label htmlFor="name">Your Name</label>
-      <input
-        id="name"
-        name="name"
-        type="text"
-        placeholder="Enter your name"
-        required
-      />
-
-      <label htmlFor="email">Email Address</label>
-      <input
-        id="email"
-        name="email"
-        type="email"
-        placeholder="Enter your email"
-        required
-      />
-
-      <label htmlFor="subject">Subject</label>
-      <input
-        id="subject"
-        name="subject"
-        type="text"
-        placeholder="Enter subject"
-        required
-      />
-
-      <label htmlFor="message">Message</label>
-      <textarea
-        id="message"
-        name="message"
-        rows={5}
-        placeholder="Write your message..."
-        required
-      />
-
-      <button
-        type="submit"
-        className="primary-btn send-btn"
-        disabled
-      >
-        Send Message
-      </button>
-
-      <p className="form-note">
-        Message service will be enabled after backend integration.
-      </p>
-    </form>
+      {formStatus}
+    </p>
+  )}
+</form>
   </div>
 </section>
       </main>
