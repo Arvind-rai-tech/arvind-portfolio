@@ -1,0 +1,871 @@
+/* ==========================================
+   TERMINAL MESSAGE MANAGEMENT
+========================================== */
+
+.terminal-messages-page {
+  width: 100%;
+  min-width: 0;
+  color: var(--td-text, #e5e7eb);
+  font-family: 'JetBrains Mono', monospace;
+  animation: messagesFadeIn 0.3s ease;
+}
+
+.terminal-messages-page * {
+  box-sizing: border-box;
+}
+
+@keyframes messagesFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.messages-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px;
+  margin-bottom: 24px;
+  background: #101618;
+  border: 1px solid #39ff5a60;
+  border-radius: 5px;
+}
+
+.messages-page-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  color: #39ff5a;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.messages-page-header p {
+  margin: 0;
+  color: #8b949e;
+  font-size: 12px;
+}
+
+/* REFRESH BUTTON */
+
+.terminal-messages-page .messages-refresh-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 16px;
+  background: #39ff5a08;
+  border: 1px solid #39ff5a;
+  border-radius: 3px;
+  color: #39ff5a;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.messages-refresh-button:hover:not(:disabled) {
+  background: #39ff5a;
+  color: #080b0d;
+  box-shadow: 0 0 15px #39ff5a30;
+}
+
+.terminal-messages-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   STATISTICS CARDS
+========================================== */
+
+.messages-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.messages-stat-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 22px;
+  background: #101618;
+  border: 1px solid #39ff5a45;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.messages-stat-box:hover {
+  border-color: #39ff5a;
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px #39ff5a12;
+}
+
+.messages-stat-box > svg {
+  color: #39ff5a;
+  flex-shrink: 0;
+}
+
+.messages-stat-box p {
+  margin: 0 0 5px;
+  color: #8b949e;
+  font-size: 11px;
+}
+
+.messages-stat-box h2 {
+  margin: 0;
+  color: #39ff5a;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.messages-stat-box.unread {
+  border-color: #ffc10750;
+}
+
+.messages-stat-box.unread h2,
+.messages-stat-box.unread > svg {
+  color: #ffc107;
+}
+
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+
+.messages-success-alert,
+.messages-error-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.messages-success-alert {
+  color: #39ff5a;
+  background: #39ff5a0c;
+  border: 1px solid #39ff5a60;
+}
+
+.messages-error-alert {
+  color: #ff6b6b;
+  background: #ff4d4d0c;
+  border: 1px solid #ff4d4d60;
+}
+
+.messages-success-alert > svg,
+.messages-error-alert > svg {
+  flex-shrink: 0;
+}
+
+.messages-error-alert button {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  color: #ff6b6b;
+}
+
+/* ==========================================
+   MANAGEMENT PANEL
+========================================== */
+
+.messages-management-panel {
+  min-width: 0;
+  background: #101618;
+  border: 1px solid #39ff5a50;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+/* SEARCH AND FILTER TOOLBAR */
+
+.messages-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px;
+  border-bottom: 1px solid #30383b;
+}
+
+/* SEARCH INPUT */
+
+.messages-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 200px;
+  max-width: 380px;
+  padding: 0 12px;
+  background: #080b0d;
+  border: 1px solid #30383b;
+  border-radius: 3px;
+  transition: border-color 0.2s ease;
+}
+
+.messages-search:focus-within {
+  border-color: #39ff5a;
+  box-shadow: 0 0 10px #39ff5a15;
+}
+
+.messages-search svg {
+  color: #39ff5a;
+  flex-shrink: 0;
+}
+
+.messages-search input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  color: #e5e7eb;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.messages-search input::placeholder {
+  color: #8b949e;
+}
+
+/* FILTER BUTTONS */
+
+.messages-filter-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.terminal-messages-page .messages-filter-buttons button {
+  padding: 10px 13px;
+  background: transparent;
+  border: 1px solid #30383b;
+  border-radius: 3px;
+  color: #aeb6bf;
+  font-size: 11px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.messages-filter-buttons button:hover {
+  color: #39ff5a;
+  border-color: #39ff5a;
+}
+
+.terminal-messages-page .messages-filter-buttons button.active {
+  background: #39ff5a15;
+  border-color: #39ff5a;
+  color: #39ff5a;
+}
+
+/* ==========================================
+   MESSAGES TABLE
+========================================== */
+
+.messages-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.messages-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: left;
+}
+
+.messages-table thead {
+  background: #0b1012;
+}
+
+.messages-table th {
+  padding: 16px 12px;
+  border-bottom: 1px solid #39ff5a40;
+  color: #aeb6bf;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.messages-table td {
+  padding: 17px 12px;
+  border-bottom: 1px solid #30383b;
+  color: #d1d5db;
+  max-width: 220px;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.messages-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.messages-table tbody tr:hover {
+  background: #39ff5a08;
+}
+
+.messages-table tbody tr.unread-row {
+  background: #ffc10705;
+}
+
+.messages-table tbody tr.unread-row td:first-child {
+  box-shadow: inset 3px 0 #ffc107;
+}
+
+/* ==========================================
+   MESSAGE STATUS
+========================================== */
+
+.message-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.message-status.read {
+  color: #39ff5a;
+  background: #39ff5a10;
+  border: 1px solid #39ff5a40;
+}
+
+.message-status.unread {
+  color: #ffc107;
+  background: #ffc10710;
+  border: 1px solid #ffc10740;
+}
+
+.terminal-messages-page .mail-sent {
+  color: #39ff5a;
+}
+
+.terminal-messages-page .mail-failed {
+  color: #ff6b6b;
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.message-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.terminal-messages-page .message-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+.terminal-messages-page .message-view-button {
+  color: #39ff5a;
+  border: 1px solid #39ff5a50;
+}
+
+.message-view-button:hover:not(:disabled) {
+  background: #39ff5a20;
+  border-color: #39ff5a;
+}
+
+.terminal-messages-page .message-read-button {
+  color: #ffc107;
+  border: 1px solid #ffc10750;
+}
+
+.message-read-button:hover:not(:disabled) {
+  background: #ffc10720;
+  border-color: #ffc107;
+}
+
+.terminal-messages-page .message-delete-button {
+  color: #ff6b6b;
+  border: 1px solid #ff4d4d50;
+}
+
+.message-delete-button:hover:not(:disabled) {
+  background: #ff4d4d20;
+  border-color: #ff4d4d;
+}
+
+/* ==========================================
+   EMPTY STATE AND TABLE FOOTER
+========================================== */
+
+.messages-table .messages-empty-state {
+  padding: 65px 20px;
+  text-align: center;
+  color: #8b949e;
+}
+
+.messages-empty-state svg {
+  display: block;
+  margin: 0 auto 15px;
+  color: #39ff5a60;
+}
+
+.messages-empty-state p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.messages-table-footer {
+  padding: 16px 20px;
+  background: #0b1012;
+  color: #8b949e;
+  font-size: 11px;
+  border-top: 1px solid #30383b;
+}
+
+/* ==========================================
+   MODAL OVERLAY
+========================================== */
+
+.messages-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(5px);
+}
+
+.messages-modal {
+  width: 100%;
+  max-width: 700px;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #101618;
+  border: 1px solid #39ff5a;
+  border-radius: 6px;
+  box-shadow: 0 0 35px #39ff5a15;
+  animation: messagesModalOpen 0.2s ease;
+}
+
+@keyframes messagesModalOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* MODAL HEADER */
+
+.messages-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 24px;
+  background: #090e10;
+  border-bottom: 1px solid #39ff5a50;
+}
+
+.messages-modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #39ff5a;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.messages-modal-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  color: #39ff5a;
+}
+
+.messages-modal-header button:hover {
+  color: #ff6b6b;
+}
+
+/* MODAL BODY */
+
+.messages-modal-body {
+  min-height: 0;
+  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.message-detail-row {
+  display: grid;
+  grid-template-columns: 135px minmax(0, 1fr);
+  align-items: start;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #30383b;
+}
+
+.message-detail-row > span {
+  color: #8b949e;
+  font-size: 11px;
+}
+
+.message-detail-row strong {
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* FULL MESSAGE CONTENT */
+
+.message-full-content {
+  padding: 18px;
+  margin-top: 24px;
+  background: #080b0d;
+  border: 1px solid #39ff5a40;
+  border-radius: 4px;
+}
+
+.message-full-content h3 {
+  margin: 0 0 14px;
+  color: #39ff5a;
+  font-size: 13px;
+}
+
+.message-full-content p {
+  margin: 0;
+  color: #d1d5db;
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   MODAL FOOTER BUTTONS
+========================================== */
+
+.messages-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 24px;
+  background: #090e10;
+  border-top: 1px solid #30383b;
+}
+
+.terminal-messages-page .messages-modal-footer button,
+.terminal-messages-page .message-reply-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.terminal-messages-page .message-reply-button {
+  margin-right: auto;
+  color: #39ff5a;
+  background: #39ff5a10;
+  border: 1px solid #39ff5a;
+}
+
+.message-reply-button:hover {
+  color: #080b0d;
+  background: #39ff5a;
+}
+
+.terminal-messages-page .message-toggle-button {
+  color: #ffc107;
+  background: transparent;
+  border: 1px solid #ffc10760;
+}
+
+.message-toggle-button:hover:not(:disabled) {
+  background: #ffc10715;
+  border-color: #ffc107;
+}
+
+.terminal-messages-page .message-close-button {
+  color: #d1d5db;
+  background: transparent;
+  border: 1px solid #4b555b;
+}
+
+.message-close-button:hover:not(:disabled) {
+  background: #ffffff10;
+}
+
+/* ==========================================
+   DELETE CONFIRMATION MODAL
+========================================== */
+
+.messages-modal.delete-modal {
+  max-width: 480px;
+  border-color: #ff4d4d;
+  box-shadow: 0 0 30px #ff4d4d15;
+}
+
+.delete-modal .messages-modal-header {
+  border-bottom-color: #ff4d4d50;
+}
+
+.delete-modal .messages-modal-header h2 {
+  color: #ff6b6b;
+  font-size: 17px;
+}
+
+.delete-modal .messages-modal-body > p {
+  color: #d1d5db;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.delete-message-preview {
+  padding: 16px;
+  margin: 18px 0;
+  background: #080b0d;
+  border: 1px solid #30383b;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+
+.delete-message-preview strong {
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.delete-message-preview p {
+  margin: 5px 0 0;
+  color: #8b949e;
+  font-size: 12px;
+}
+
+.delete-modal .messages-modal-body .delete-warning {
+  color: #ff6b6b;
+  font-size: 12px;
+}
+
+.terminal-messages-page .message-confirm-delete {
+  color: #ffffff;
+  background: #b91c1c;
+  border: 1px solid #ff4d4d;
+}
+
+.message-confirm-delete:hover:not(:disabled) {
+  background: #dc2626;
+  box-shadow: 0 0 15px #ff4d4d30;
+}
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.terminal-messages-page button:focus-visible,
+.terminal-messages-page a:focus-visible {
+  outline: 2px solid #ffc107;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .messages-stat-box {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .messages-stat-box p {
+    font-size: 10px;
+  }
+
+  .messages-stat-box h2 {
+    font-size: 27px;
+  }
+
+  .messages-toolbar {
+    align-items: stretch;
+  }
+
+  .messages-search {
+    max-width: none;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .messages-page-header {
+    padding: 16px;
+    gap: 15px;
+  }
+
+  .messages-page-header h1 {
+    font-size: 18px;
+  }
+
+  .messages-stats-grid {
+    gap: 10px;
+  }
+
+  .messages-stat-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .messages-stat-box h2 {
+    font-size: 25px;
+  }
+
+  .messages-stat-box p {
+    font-size: 9px;
+  }
+
+  .messages-toolbar {
+    flex-direction: column;
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .messages-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .messages-filter-buttons button {
+    flex: 1;
+  }
+
+  .messages-modal-overlay {
+    padding: 12px;
+  }
+
+  .messages-modal-header,
+  .messages-modal-body,
+  .messages-modal-footer {
+    padding: 16px;
+  }
+
+  .message-detail-row {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .message-detail-row strong {
+    font-size: 12px;
+  }
+
+  .messages-modal-footer {
+    justify-content: stretch;
+  }
+
+  .messages-modal-footer button,
+  .message-reply-button {
+    flex: 1;
+  }
+
+  .terminal-messages-page .message-reply-button {
+    margin-right: 0;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .messages-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .messages-stat-box {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .messages-stat-box p {
+    font-size: 11px;
+  }
+
+  .message-detail-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .messages-modal-footer button,
+  .message-reply-button {
+    flex-basis: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .terminal-messages-page,
+  .messages-modal {
+    animation: none;
+  }
+
+  .terminal-messages-page * {
+    transition: none;
+  }
+
+}

@@ -1,0 +1,506 @@
+/* ===================================
+   TERMINAL ADMIN LOGIN
+=================================== */
+
+.terminal-login-page {
+  --terminal-bg: #080b0d;
+  --terminal-panel: #101618;
+  --terminal-green: #39ff5a;
+  --terminal-amber: #ffc107;
+  --terminal-text: #e5e7eb;
+
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  color-scheme: dark;
+}
+
+.terminal-login-page * {
+  box-sizing: border-box;
+}
+
+.terminal-login-page .terminal-green {
+  color: var(--terminal-green);
+}
+
+/* TOP HEADER */
+
+.terminal-login-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 32px;
+  border-bottom: 2px solid var(--terminal-green);
+  background: #090d10;
+}
+
+.terminal-header-label {
+  color: #b6bec8;
+}
+
+/* MAIN AREA */
+
+.terminal-login-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 24px;
+
+  background-image:
+    linear-gradient(
+      rgba(57, 255, 90, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(57, 255, 90, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 32px 32px;
+}
+
+/* TERMINAL WINDOW */
+
+.terminal-login-window {
+  width: 100%;
+  max-width: 1050px;
+  background: #090d10;
+  border: 1px solid var(--terminal-green);
+  border-radius: 8px;
+  overflow: hidden;
+
+  box-shadow:
+    0 0 30px rgba(57, 255, 90, 0.06);
+
+  animation: terminalWindowEnter 0.5s ease;
+}
+
+@keyframes terminalWindowEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* WINDOW HEADER */
+
+.terminal-window-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--terminal-green);
+}
+
+.terminal-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.terminal-dot {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+
+.terminal-dot.red {
+  background: #ff5f57;
+}
+
+.terminal-dot.yellow {
+  background: #febc2e;
+}
+
+.terminal-dot.green {
+  background: #28c840;
+}
+
+.terminal-window-title {
+  color: #e5e7eb;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.terminal-version {
+  margin-left: auto;
+  color: var(--terminal-green);
+  white-space: nowrap;
+}
+
+/* WINDOW BODY */
+
+.terminal-window-body {
+  padding: 32px;
+}
+
+.terminal-command {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.terminal-cursor {
+  color: var(--terminal-green);
+  margin-left: 5px;
+  animation: terminalBlink 1s step-end infinite;
+}
+
+@keyframes terminalBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* BOOT MESSAGES */
+
+.terminal-boot-messages {
+  margin-bottom: 35px;
+  color: #c9d1d9;
+}
+
+.terminal-boot-messages p {
+  margin: 5px 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.terminal-boot-messages .terminal-info {
+  color: var(--terminal-amber);
+}
+
+/* LOGIN FORM */
+
+.terminal-login-form {
+  max-width: 850px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.terminal-form-group {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.terminal-form-group label {
+  color: var(--terminal-green);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* INPUT FIELDS */
+
+.terminal-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 0 18px;
+  background: #080b0d;
+  border: 1px solid var(--terminal-green);
+  border-radius: 5px;
+  color: #8b949e;
+  transition: box-shadow 0.25s ease;
+}
+
+.terminal-input-wrapper:focus-within {
+  box-shadow: 0 0 14px rgba(57, 255, 90, 0.2);
+}
+
+.terminal-input-wrapper > svg {
+  flex-shrink: 0;
+}
+
+.terminal-login-page .terminal-input-wrapper input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 55px;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.terminal-input-wrapper input::placeholder {
+  color: #777f89;
+}
+
+.terminal-login-page .terminal-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.terminal-password-toggle:hover {
+  color: var(--terminal-green);
+}
+
+/* LOGIN BUTTON */
+
+.terminal-login-page .terminal-login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: calc(100% - 178px);
+  margin-left: 178px;
+  min-height: 55px;
+  padding: 14px 20px;
+  background: var(--terminal-green);
+  color: #080b0d;
+  border: 1px solid var(--terminal-green);
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.terminal-login-button:hover:not(:disabled) {
+  background: #6aff82;
+  box-shadow: 0 0 22px rgba(57, 255, 90, 0.25);
+  transform: translateY(-2px);
+}
+
+.terminal-login-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ERROR MESSAGE */
+
+.terminal-error {
+  padding: 14px;
+  border: 1px solid #ff4d4d;
+  border-radius: 4px;
+  background: rgba(255, 77, 77, 0.06);
+  color: #ff6b6b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* LOGIN FOOTER */
+
+.terminal-login-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid #30363d;
+  color: #8b949e;
+  font-size: 13px;
+}
+
+.terminal-login-page .terminal-login-footer a {
+  color: var(--terminal-green);
+  text-decoration: none;
+}
+
+.terminal-login-footer a:hover {
+  text-decoration: underline;
+}
+
+/* BOTTOM STATUS BAR */
+
+.terminal-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 30px;
+  background: #090d10;
+  border-top: 1px solid #30363d;
+  color: #8b949e;
+  font-size: 12px;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.terminal-login-page button:focus-visible,
+.terminal-login-page a:focus-visible {
+  outline: 2px solid var(--terminal-amber);
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+  .terminal-login-header {
+    padding: 15px 18px;
+    font-size: 12px;
+  }
+
+  .terminal-header-label {
+    display: none;
+  }
+
+  .terminal-login-main {
+    padding: 35px 15px;
+  }
+
+  .terminal-window-header {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .terminal-window-title {
+    font-size: 11px;
+  }
+
+  .terminal-version {
+    font-size: 10px;
+  }
+
+  .terminal-dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .terminal-window-body {
+    padding: 22px 18px;
+  }
+
+  .terminal-command {
+    font-size: 16px;
+  }
+
+  .terminal-boot-messages p {
+    font-size: 12px;
+  }
+
+  .terminal-form-group {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .terminal-form-group label {
+    font-size: 14px;
+  }
+
+  .terminal-login-page .terminal-login-button {
+    width: 100%;
+    margin-left: 0;
+    font-size: 15px;
+  }
+
+  .terminal-login-footer {
+    flex-direction: column;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  .terminal-bottom-bar {
+    padding: 12px 15px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .terminal-login-window,
+  .terminal-cursor {
+    animation: none;
+  }
+
+  .terminal-login-button {
+    transition: none;
+  }
+}
+@media (min-width: 769px) {
+
+  .terminal-login-header {
+    padding: 12px 30px;
+  }
+
+  .terminal-login-main {
+    padding: 24px;
+  }
+
+  .terminal-window-body {
+    padding: 24px 32px;
+  }
+
+  .terminal-boot-messages {
+    margin-bottom: 24px;
+  }
+
+  .terminal-login-form {
+    gap: 18px;
+  }
+
+  .terminal-login-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+  }
+
+  .terminal-bottom-bar {
+    padding: 10px 24px;
+  }
+}
+body:has(.terminal-login-page) {
+  margin: 0;
+  padding: 0;
+}
+
+#root:has(.terminal-login-page) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.terminal-login-page {
+  min-height: 100dvh;
+}
+
+.terminal-login-page .terminal-login-main {
+  min-height: 0;
+  padding: 20px;
+}
+
+.terminal-login-page .terminal-window-body {
+  padding: 20px 28px;
+}
+
+.terminal-login-page .terminal-boot-messages {
+  margin-bottom: 20px;
+}
+
+.terminal-login-page .terminal-login-form {
+  gap: 16px;
+}
