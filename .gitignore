@@ -1,24 +1,47 @@
-# Frontend
+# ========================================
+# FRONTEND
+# ========================================
+
 node_modules/
 dist/
 .vite/
 
-# Java Backend
+# ========================================
+# BACKEND
+# ========================================
+
 target/
 *.class
 *.log
 
-# Environment and Secrets
+# ========================================
+# UPLOADED FILES
+# ========================================
+
+/backend/uploads/
+/uploads/
+
+# ========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ========================================
+
 .env
 .env.*
 !.env.example
+
 application-local.properties
 
-# IDE
+# ========================================
+# IDE CONFIGURATION
+# ========================================
+
 .vscode/
 .idea/
 *.iml
 
-# Operating System
+# ========================================
+# OPERATING SYSTEM FILES
+# ========================================
+
 .DS_Store
 Thumbs.db
